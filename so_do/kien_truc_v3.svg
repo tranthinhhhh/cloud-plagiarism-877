@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="930" viewBox="0 0 1400 930" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke-width:2;rx:8}
+      .t{font-size:16px;font-weight:700;fill:#111}
+      .s{font-size:13px;fill:#444}
+      .l{font-size:13px;fill:#222;font-weight:600}
+      .ln{stroke:#333;stroke-width:1.8;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1400" height="930" fill="#fafafa"/>
+  <text x="30" y="30" font-size="20" font-weight="700" fill="#111">Đề tài 877 · Source Code Plagiarism Detection trên AWS · sơ đồ kiến trúc (Phase 1)</text>
+
+  <!-- AWS frame -->
+  <rect x="215" y="50" width="1155" height="690" fill="none" stroke="#232F3E" stroke-width="2" stroke-dasharray="10 5" rx="10"/>
+  <text x="230" y="728" font-size="13" fill="#232F3E">AWS Learner Lab · us-east-1 · mọi tài nguyên gắn tag Project=PlagiarismDetect, Owner=22110236</text>
+
+  <!-- Client -->
+  <rect class="box" x="30" y="300" width="140" height="90" stroke="#555"/>
+  <text class="t" x="100" y="335" text-anchor="middle">Giảng viên</text>
+  <text class="s" x="100" y="355" text-anchor="middle">web / curl / Postman</text>
+  <text class="s" x="100" y="373" text-anchor="middle">(bài mẫu, ẩn danh)</text>
+
+  <!-- API Gateway -->
+  <rect class="box" x="240" y="290" width="170" height="110" stroke="#8C4FFF"/>
+  <rect x="240" y="290" width="170" height="8" fill="#8C4FFF"/>
+  <text class="t" x="325" y="328" text-anchor="middle">API Gateway</text>
+  <text class="s" x="325" y="350" text-anchor="middle">REST API</text>
+  <text class="s" x="325" y="368" text-anchor="middle">/submissions · /compare</text>
+  <text class="s" x="325" y="386" text-anchor="middle">/report</text>
+
+  <!-- Lambdas -->
+  <rect class="box" x="470" y="90" width="190" height="90" stroke="#ED7100"/>
+  <rect x="470" y="90" width="190" height="8" fill="#ED7100"/>
+  <text class="t" x="565" y="125" text-anchor="middle">Lambda: upload-url</text>
+  <text class="s" x="565" y="147" text-anchor="middle">cấp presigned URL</text>
+  <text class="s" x="565" y="165" text-anchor="middle">để nộp file lên S3</text>
+
+  <rect class="box" x="470" y="300" width="190" height="90" stroke="#ED7100"/>
+  <rect x="470" y="300" width="190" height="8" fill="#ED7100"/>
+  <text class="t" x="565" y="335" text-anchor="middle">Lambda: start-compare</text>
+  <text class="s" x="565" y="357" text-anchor="middle">khởi chạy so sánh</text>
+  <text class="s" x="565" y="375" text-anchor="middle">cho 1 bài tập</text>
+
+  <rect class="box" x="470" y="510" width="190" height="90" stroke="#ED7100"/>
+  <rect x="470" y="510" width="190" height="8" fill="#ED7100"/>
+  <text class="t" x="565" y="545" text-anchor="middle">Lambda: get-report</text>
+  <text class="s" x="565" y="567" text-anchor="middle">trả danh sách cặp nghi</text>
+  <text class="s" x="565" y="585" text-anchor="middle">+ link báo cáo HTML</text>
+
+  <!-- S3 -->
+  <rect class="box" x="740" y="80" width="230" height="130" stroke="#7AA116"/>
+  <rect x="740" y="80" width="230" height="8" fill="#7AA116"/>
+  <text class="t" x="855" y="115" text-anchor="middle">Amazon S3</text>
+  <text class="s" x="755" y="142">submissions/&lt;bài&gt;/&lt;sv&gt;.zip</text>
+  <text class="s" x="755" y="162">reports/&lt;bài&gt;.html</text>
+  <text class="s" x="755" y="182">(tô sáng đoạn code trùng)</text>
+
+  <!-- Fingerprint Lambda -->
+  <rect class="box" x="1060" y="90" width="270" height="110" stroke="#ED7100"/>
+  <rect x="1060" y="90" width="270" height="8" fill="#ED7100"/>
+  <text class="t" x="1195" y="125" text-anchor="middle">Lambda: fingerprint</text>
+  <text class="s" x="1195" y="148" text-anchor="middle">tách token, bỏ tên biến/chú thích</text>
+  <text class="s" x="1195" y="166" text-anchor="middle">k-gram → hash → winnowing</text>
+  <text class="s" x="1195" y="184" text-anchor="middle">= "dấu vân tay" của bài</text>
+
+  <!-- Compare job -->
+  <rect class="box" x="740" y="290" width="230" height="125" stroke="#ED7100"/>
+  <rect x="740" y="290" width="230" height="8" fill="#ED7100"/>
+  <text class="t" x="855" y="325" text-anchor="middle">Compare job</text>
+  <text class="s" x="855" y="347" text-anchor="middle">so từng cặp bài (kiểu MOSS)</text>
+  <text class="s" x="855" y="367" text-anchor="middle">Lambda container image</text>
+  <text class="s" x="855" y="387" text-anchor="middle">(AWS Batch nếu nhiều bài)</text>
+  <text class="s" x="855" y="404" text-anchor="middle" fill="#b00">≤ 10 Lambda chạy song song</text>
+
+  <!-- ECR -->
+  <rect class="box" x="740" y="440" width="230" height="78" stroke="#ED7100"/>
+  <text class="t" x="855" y="470" text-anchor="middle">Amazon ECR</text>
+  <text class="s" x="855" y="490" text-anchor="middle">image Docker của bộ so sánh</text>
+  <text class="s" x="855" y="506" text-anchor="middle">push từ CloudShell · LabRole chỉ đọc</text>
+
+  <!-- DynamoDB -->
+  <rect class="box" x="1060" y="290" width="270" height="130" stroke="#C925D1"/>
+  <rect x="1060" y="290" width="270" height="8" fill="#C925D1"/>
+  <text class="t" x="1195" y="325" text-anchor="middle">Amazon DynamoDB</text>
+  <text class="s" x="1075" y="352">Submissions: mã bài, sv, fingerprint</text>
+  <text class="s" x="1075" y="374">SimilarityPairs: cặp sv, % giống,</text>
+  <text class="s" x="1075" y="392">  vị trí đoạn trùng</text>
+
+  <!-- CloudWatch -->
+  <rect class="box" x="1060" y="490" width="270" height="90" stroke="#E7157B"/>
+  <rect x="1060" y="490" width="270" height="8" fill="#E7157B"/>
+  <text class="t" x="1195" y="525" text-anchor="middle">Amazon CloudWatch</text>
+  <text class="s" x="1195" y="547" text-anchor="middle">log + metric của mọi Lambda</text>
+  <text class="s" x="1195" y="565" text-anchor="middle">alarm (làm ở tuần 3)</text>
+
+  <!-- IAM note -->
+  <rect x="240" y="640" width="560" height="60" fill="#fff7e6" stroke="#d9a400" rx="8"/>
+  <text class="l" x="255" y="665">IAM: mọi Lambda / Batch dùng LabRole có sẵn</text>
+  <text class="s" x="255" y="686">không tạo IAM user/role mới · Batch, API Gateway, DynamoDB, S3 đều nhận LabRole</text>
+
+  <!-- Arrows -->
+  <line class="ln" x1="170" y1="345" x2="238" y2="345" style="marker-start:url(#a)"/>
+  <text class="l" x="174" y="335">①④⑥</text>
+
+  <path class="ln" d="M410,320 C440,320 440,135 468,135"/>
+  <path class="ln" d="M410,345 L468,345"/>
+  <path class="ln" d="M410,370 C440,370 440,555 468,555"/>
+
+  <path class="ln" d="M660,135 L738,135"/>
+  <text class="l" x="668" y="125">② URL</text>
+
+  <path class="ln dash" d="M100,300 V72 H855 V78"/>
+  <text class="l" x="300" y="66">② giảng viên PUT file thẳng lên S3 bằng presigned URL</text>
+
+  <path class="ln" d="M970,145 L1058,145"/>
+  <text class="l" x="978" y="135">③ event</text>
+
+  <path class="ln" d="M1195,200 L1195,288"/>
+  <text class="l" x="1203" y="250">③ lưu fingerprint</text>
+
+  <path class="ln" d="M660,345 L738,345"/>
+  <text class="l" x="672" y="335">④ start</text>
+
+  <line class="ln" x1="970" y1="350" x2="1058" y2="350" style="marker-start:url(#a)"/>
+  <text class="l" x="978" y="340">⑤ đọc/ghi</text>
+
+  <path class="ln" d="M855,290 L855,212"/>
+  <text class="l" x="863" y="258">⑤ báo cáo HTML</text>
+
+  <path class="ln dash" d="M855,440 L855,417"/>
+  <text class="l" x="863" y="432">pull image</text>
+
+  <path class="ln" d="M660,585 H1010 V405 H1058"/>
+  <text class="l" x="760" y="578">⑥ đọc kết quả</text>
+
+  <!-- Steps -->
+  <text x="30" y="775" font-size="16" font-weight="700" fill="#111">Luồng xử lý</text>
+  <text class="s" x="30" y="800">① Giảng viên gọi API tạo lượt nộp → nhận presigned URL.   ② Upload file bài làm thẳng lên S3 (không đi qua Lambda, không giới hạn 6 MB).</text>
+  <text class="s" x="30" y="822">③ S3 báo sự kiện → Lambda fingerprint chuẩn hoá code, tính dấu vân tay winnowing, lưu vào DynamoDB.</text>
+  <text class="s" x="30" y="844">④ Giảng viên gọi /compare → start-compare chạy Compare job (image lấy từ ECR).</text>
+  <text class="s" x="30" y="866">⑤ Compare job so từng cặp dấu vân tay, ghi cặp vượt ngưỡng vào SimilarityPairs, xuất báo cáo HTML tô sáng đoạn trùng lên S3.</text>
+  <text class="s" x="30" y="888">⑥ Giảng viên gọi /report → get-report trả danh sách cặp nghi đạo (sắp theo % giống) + link báo cáo.</text>
+  <text class="s" x="30" y="912" fill="#888">v3 · 10/12/2026 · đã đối chiếu README Learner Lab (cập nhật 2025-06-24)</text>
+</svg>
