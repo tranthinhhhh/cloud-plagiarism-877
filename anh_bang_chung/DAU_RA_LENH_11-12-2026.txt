@@ -1,0 +1,12 @@
+Dựng nền Learner Lab 197937, us-east-1 — chạy trong CloudShell ngày Fri Dec 11 2026 (04:08–04:12 UTC = 11:08–11:12 giờ VN)
+Account: 757725461322   Region: us-east-1   Principal: voclabs/user3527348=22110236@student.hcmute.edu.vn
+Kết quả:
+  S3        : plagiarism-22110236-757725461322 (chặn public, tag Project/Owner, có submissions/ và reports/)
+  DynamoDB  : Submissions (CREATING→Active), SimilarityPairs (CREATING→Active), PAY_PER_REQUEST, tag Project/Owner
+  ECR       : 757725461322.dkr.ecr.us-east-1.amazonaws.com/plagiarism-compare (chưa có image), tag Project/Owner
+  LabRole   : arn:aws:iam::757725461322:role/LabRole
+Lọc theo tag Project=PlagiarismDetect (04:12:14 UTC) trả về đúng 4 ARN:
+  arn:aws:dynamodb:us-east-1:757725461322:table/SimilarityPairs
+  arn:aws:ecr:us-east-1:757725461322:repository/plagiarism-compare
+  arn:aws:dynamodb:us-east-1:757725461322:table/Submissions
+  arn:aws:s3:::plagiarism-22110236-757725461322
