@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'><title>sv02#sv03</title><style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#222}
+table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px;text-align:left}
+th{background:#eee}.hi{background:#ffe08a}.sus{color:#b00020;font-weight:bold}
+.cols{display:flex;gap:16px}.col{flex:1;min-width:0}
+pre{font-size:12px;line-height:1.35;border:1px solid #ccc;padding:6px;overflow-x:auto}
+.ln{color:#999;user-select:none;display:inline-block;width:3em}
+</style></head><body><h2>Bài bt01: sv02 và sv03</h2><p>Độ giống: <b>80%</b> (Jaccard 55%, 37 dấu vân tay chung). Dòng tô vàng là đoạn trùng sau khi bỏ chú thích và đổi tên biến.</p><div class='cols'><div class='col'><h3>sv02</h3><pre><span class="hi"><span class="ln">1</span>import math</span>
+<span class="hi"><span class="ln">2</span></span>
+<span class="hi"><span class="ln">3</span># Chuong trinh tim cac so nguyen to</span>
+<span class="hi"><span class="ln">4</span># Tac gia: sinh vien</span>
+<span class="hi"><span class="ln">5</span></span>
+<span class="hi"><span class="ln">6</span></span>
+<span class="hi"><span class="ln">7</span>def kiem_tra_nt(so):</span>
+<span class="hi"><span class="ln">8</span>    &quot;&quot;&quot;Tra ve True neu so la so nguyen to.&quot;&quot;&quot;</span>
+<span class="hi"><span class="ln">9</span>    if so &lt; 2:</span>
+<span class="hi"><span class="ln">10</span>        return False</span>
+<span class="hi"><span class="ln">11</span>    if so % 2 == 0:</span>
+<span class="hi"><span class="ln">12</span>        return so == 2</span>
+<span class="hi"><span class="ln">13</span>    can = int(math.sqrt(so))</span>
+<span class="hi"><span class="ln">14</span>    uoc = 3</span>
+<span class="hi"><span class="ln">15</span>    while uoc &lt;= can:</span>
+<span class="hi"><span class="ln">16</span>        if so % uoc == 0:</span>
+<span class="hi"><span class="ln">17</span>            return False</span>
+<span class="hi"><span class="ln">18</span>        uoc += 2</span>
+<span class="hi"><span class="ln">19</span>    return True</span>
+<span class="hi"><span class="ln">20</span></span>
+<span class="hi"><span class="ln">21</span></span>
+<span class="hi"><span class="ln">22</span>def xu_ly(gioi_han):</span>
+<span class="hi"><span class="ln">23</span>    dem = 0</span>
+<span class="hi"><span class="ln">24</span>    tong = 0</span>
+<span class="hi"><span class="ln">25</span>    max_nt = -1</span>
+<span class="hi"><span class="ln">26</span>    for k in range(2, gioi_han + 1):</span>
+<span class="hi"><span class="ln">27</span>        if kiem_tra_nt(k):</span>
+<span class="hi"><span class="ln">28</span>            dem += 1</span>
+<span class="hi"><span class="ln">29</span>            tong += k</span>
+<span class="hi"><span class="ln">30</span>            max_nt = k</span>
+<span class="hi"><span class="ln">31</span>    return dem, tong, max_nt</span>
+<span class="hi"><span class="ln">32</span></span>
+<span class="hi"><span class="ln">33</span></span>
+<span class="hi"><span class="ln">34</span>def chay():</span>
+<span class="hi"><span class="ln">35</span>    gioi_han = int(input(&quot;Nhap gioi han: &quot;))</span>
+<span class="hi"><span class="ln">36</span>    dem, tong, max_nt = xu_ly(gioi_han)</span>
+<span class="hi"><span class="ln">37</span>    print(&quot;Dem duoc:&quot;, dem)</span>
+<span class="hi"><span class="ln">38</span>    print(&quot;Tong cong:&quot;, tong)</span>
+<span class="hi"><span class="ln">39</span>    print(&quot;So lon nhat:&quot;, max_nt)</span>
+<span><span class="ln">40</span></span>
+<span><span class="ln">41</span></span>
+<span><span class="ln">42</span>if __name__ == &quot;__main__&quot;:</span>
+<span><span class="ln">43</span>    chay()</span></pre></div><div class='col'><h3>sv03</h3><pre><span><span class="ln">1</span>import math</span>
+<span><span class="ln">2</span></span>
+<span><span class="ln">3</span></span>
+<span class="hi"><span class="ln">4</span>def solve(n):</span>
+<span class="hi"><span class="ln">5</span>    count = 0</span>
+<span class="hi"><span class="ln">6</span>    total = 0</span>
+<span class="hi"><span class="ln">7</span>    largest = -1</span>
+<span class="hi"><span class="ln">8</span>    for i in range(2, n + 1):</span>
+<span class="hi"><span class="ln">9</span>        if is_prime(i):</span>
+<span class="hi"><span class="ln">10</span>            count += 1</span>
+<span class="hi"><span class="ln">11</span>            total += i</span>
+<span class="hi"><span class="ln">12</span>            largest = i</span>
+<span class="hi"><span class="ln">13</span>    return count, total, largest</span>
+<span class="hi"><span class="ln">14</span></span>
+<span class="hi"><span class="ln">15</span></span>
+<span class="hi"><span class="ln">16</span>def average(total, count):</span>
+<span><span class="ln">17</span>    if count == 0:</span>
+<span><span class="ln">18</span>        return 0</span>
+<span class="hi"><span class="ln">19</span>    return total / count</span>
+<span class="hi"><span class="ln">20</span></span>
+<span class="hi"><span class="ln">21</span></span>
+<span class="hi"><span class="ln">22</span>def is_prime(x):</span>
+<span class="hi"><span class="ln">23</span>    if x &lt; 2:</span>
+<span class="hi"><span class="ln">24</span>        return False</span>
+<span class="hi"><span class="ln">25</span>    if x % 2 == 0:</span>
+<span class="hi"><span class="ln">26</span>        return x == 2</span>
+<span class="hi"><span class="ln">27</span>    limit = int(math.sqrt(x))</span>
+<span class="hi"><span class="ln">28</span>    d = 3</span>
+<span class="hi"><span class="ln">29</span>    while d &lt;= limit:</span>
+<span class="hi"><span class="ln">30</span>        if x % d == 0:</span>
+<span class="hi"><span class="ln">31</span>            return False</span>
+<span class="hi"><span class="ln">32</span>        d += 2</span>
+<span class="hi"><span class="ln">33</span>    return True</span>
+<span class="hi"><span class="ln">34</span></span>
+<span class="hi"><span class="ln">35</span></span>
+<span class="hi"><span class="ln">36</span>def main():</span>
+<span><span class="ln">37</span>    print(&quot;=== CHUONG TRINH SO NGUYEN TO ===&quot;)</span>
+<span class="hi"><span class="ln">38</span>    n = int(input(&quot;Nhap n: &quot;))</span>
+<span class="hi"><span class="ln">39</span>    count, total, largest = solve(n)</span>
+<span class="hi"><span class="ln">40</span>    print(&quot;So luong:&quot;, count)</span>
+<span class="hi"><span class="ln">41</span>    print(&quot;Tong:&quot;, total)</span>
+<span class="hi"><span class="ln">42</span>    print(&quot;Lon nhat:&quot;, largest)</span>
+<span class="hi"><span class="ln">43</span>    print(&quot;Trung binh:&quot;, average(total, count))</span>
+<span><span class="ln">44</span>    print(&quot;Ket thuc.&quot;)</span>
+<span><span class="ln">45</span></span>
+<span><span class="ln">46</span></span>
+<span><span class="ln">47</span>if __name__ == &quot;__main__&quot;:</span>
+<span><span class="ln">48</span>    main()</span></pre></div></div><p><a href='index.html'>← Danh sách cặp</a></p></body></html>

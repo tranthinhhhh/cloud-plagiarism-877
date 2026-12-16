@@ -1,0 +1,49 @@
+== Chạy thử luồng đề tài 877 trên máy, 17/12/2026 02:18:12
+  upload + fingerprint sv01: 158 token, 47 dấu vân tay
+  upload + fingerprint sv02: 158 token, 47 dấu vân tay
+  upload + fingerprint sv03: 196 token, 61 dấu vân tay
+  upload + fingerprint sv04: 112 token, 38 dấu vân tay
+  upload + fingerprint sv05: 145 token, 46 dấu vân tay
+  upload + fingerprint sv06: 145 token, 46 dấu vân tay
+  upload + fingerprint sv07: 77 token, 24 dấu vân tay
+  upload + fingerprint sv08: 111 token, 36 dấu vân tay
+  upload-url với assignmentId sai → 400 assignmentId, studentId, filename chỉ gồm chữ, số, _ . -
+  [lambda.invoke] plagiarism-compare Event {"assignmentId": "bt01", "threshold": 0.25}
+  POST /compare → 202 {"started": true, "assignmentId": "bt01", "threshold": 0.25}
+  GET /report → 200 5 cặp nghi đạo
+    sv01 – sv02: 100%
+    sv05 – sv06: 100%
+    sv01 – sv03: 80%
+    sv02 – sv03: 80%
+    sv04 – sv08: 31%
+  Tổng thời gian: 0.01 s
+
+Bảng mọi cặp (độ giống = chung / bài ngắn hơn):
+  sv01 – sv02  100.0%  jaccard 100.0%  NGHI ĐẠO
+  sv05 – sv06  100.0%  jaccard 100.0%  NGHI ĐẠO
+  sv01 – sv03   80.4%  jaccard  55.2%  NGHI ĐẠO
+  sv02 – sv03   80.4%  jaccard  55.2%  NGHI ĐẠO
+  sv04 – sv08   30.6%  jaccard  17.5%  NGHI ĐẠO
+  sv01 – sv08   11.1%  jaccard   5.1%  
+  sv02 – sv08   11.1%  jaccard   5.1%  
+  sv01 – sv07    8.3%  jaccard   2.9%  
+  sv02 – sv07    8.3%  jaccard   2.9%  
+  sv03 – sv08    8.3%  jaccard   3.3%  
+  sv05 – sv08    5.6%  jaccard   2.5%  
+  sv06 – sv08    5.6%  jaccard   2.5%  
+  sv01 – sv04    5.3%  jaccard   2.4%  
+  sv02 – sv04    5.3%  jaccard   2.4%  
+  sv03 – sv04    5.3%  jaccard   2.1%  
+  sv04 – sv05    5.3%  jaccard   2.4%  
+  sv04 – sv06    5.3%  jaccard   2.4%  
+  sv05 – sv07    4.2%  jaccard   1.5%  
+  sv06 – sv07    4.2%  jaccard   1.5%  
+  sv01 – sv05    0.0%  jaccard   0.0%  
+  sv01 – sv06    0.0%  jaccard   0.0%  
+  sv02 – sv05    0.0%  jaccard   0.0%  
+  sv02 – sv06    0.0%  jaccard   0.0%  
+  sv03 – sv05    0.0%  jaccard   0.0%  
+  sv03 – sv06    0.0%  jaccard   0.0%  
+  sv03 – sv07    0.0%  jaccard   0.0%  
+  sv04 – sv07    0.0%  jaccard   0.0%  
+  sv07 – sv08    0.0%  jaccard   0.0%  

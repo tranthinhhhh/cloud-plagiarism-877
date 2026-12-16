@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'><title>sv04#sv08</title><style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#222}
+table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px;text-align:left}
+th{background:#eee}.hi{background:#ffe08a}.sus{color:#b00020;font-weight:bold}
+.cols{display:flex;gap:16px}.col{flex:1;min-width:0}
+pre{font-size:12px;line-height:1.35;border:1px solid #ccc;padding:6px;overflow-x:auto}
+.ln{color:#999;user-select:none;display:inline-block;width:3em}
+</style></head><body><h2>Bài bt01: sv04 và sv08</h2><p>Độ giống: <b>31%</b> (Jaccard 17%, 11 dấu vân tay chung). Dòng tô vàng là đoạn trùng sau khi bỏ chú thích và đổi tên biến.</p><div class='cols'><div class='col'><h3>sv04</h3><pre><span class="hi"><span class="ln">1</span>def la_so_nguyen_to(m):</span>
+<span class="hi"><span class="ln">2</span>    if m &lt;= 1:</span>
+<span class="hi"><span class="ln">3</span>        return False</span>
+<span class="hi"><span class="ln">4</span>    i = 2</span>
+<span class="hi"><span class="ln">5</span>    while i * i &lt;= m:</span>
+<span class="hi"><span class="ln">6</span>        if m % i == 0:</span>
+<span class="hi"><span class="ln">7</span>            return False</span>
+<span class="hi"><span class="ln">8</span>        i = i + 1</span>
+<span><span class="ln">9</span>    return True</span>
+<span><span class="ln">10</span></span>
+<span><span class="ln">11</span></span>
+<span><span class="ln">12</span>n = int(input())</span>
+<span><span class="ln">13</span>ds = []</span>
+<span><span class="ln">14</span>k = 2</span>
+<span><span class="ln">15</span>while k &lt;= n:</span>
+<span><span class="ln">16</span>    if la_so_nguyen_to(k):</span>
+<span><span class="ln">17</span>        ds.append(k)</span>
+<span><span class="ln">18</span>    k = k + 1</span>
+<span><span class="ln">19</span></span>
+<span><span class="ln">20</span>if len(ds) &gt; 0:</span>
+<span><span class="ln">21</span>    print(len(ds), sum(ds), ds[-1])</span>
+<span><span class="ln">22</span>else:</span>
+<span><span class="ln">23</span>    print(0, 0, &quot;khong co&quot;)</span></pre></div><div class='col'><h3>sv08</h3><pre><span class="hi"><span class="ln">1</span>def la_so_nguyen_to(m):</span>
+<span class="hi"><span class="ln">2</span>    if m &lt;= 1:</span>
+<span class="hi"><span class="ln">3</span>        return False</span>
+<span class="hi"><span class="ln">4</span>    i = 2</span>
+<span class="hi"><span class="ln">5</span>    while i * i &lt;= m:</span>
+<span class="hi"><span class="ln">6</span>        if m % i == 0:</span>
+<span class="hi"><span class="ln">7</span>            return False</span>
+<span class="hi"><span class="ln">8</span>        i = i + 1</span>
+<span><span class="ln">9</span>    return True</span>
+<span><span class="ln">10</span></span>
+<span><span class="ln">11</span></span>
+<span><span class="ln">12</span>def thong_ke(n):</span>
+<span><span class="ln">13</span>    tong = 0</span>
+<span><span class="ln">14</span>    dem = 0</span>
+<span><span class="ln">15</span>    lon_nhat = None</span>
+<span><span class="ln">16</span>    for so in range(n, 1, -1):</span>
+<span><span class="ln">17</span>        if la_so_nguyen_to(so):</span>
+<span><span class="ln">18</span>            if lon_nhat is None:</span>
+<span><span class="ln">19</span>                lon_nhat = so</span>
+<span><span class="ln">20</span>            dem += 1</span>
+<span><span class="ln">21</span>            tong += so</span>
+<span><span class="ln">22</span>    return dem, tong, lon_nhat</span>
+<span><span class="ln">23</span></span>
+<span><span class="ln">24</span></span>
+<span><span class="ln">25</span>ket_qua = thong_ke(int(input(&quot;n? &quot;)))</span>
+<span><span class="ln">26</span>print(&quot;dem=%d tong=%d max=%s&quot; % ket_qua)</span></pre></div></div><p><a href='index.html'>← Danh sách cặp</a></p></body></html>

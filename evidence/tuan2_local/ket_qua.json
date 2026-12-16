@@ -1,0 +1,499 @@
+{
+ "assignmentId": "bt01",
+ "pairs": [
+  {
+   "a": "sv01",
+   "b": "sv02",
+   "score": 1.0,
+   "jaccard": 1.0,
+   "common": 46,
+   "suspect": true,
+   "lines_a": [
+    [
+     2,
+     41
+    ]
+   ],
+   "lines_b": [
+    [
+     1,
+     43
+    ]
+   ]
+  },
+  {
+   "a": "sv05",
+   "b": "sv06",
+   "score": 1.0,
+   "jaccard": 1.0,
+   "common": 46,
+   "suspect": true,
+   "lines_a": [
+    [
+     2,
+     21
+    ]
+   ],
+   "lines_b": [
+    [
+     1,
+     20
+    ]
+   ]
+  },
+  {
+   "a": "sv01",
+   "b": "sv03",
+   "score": 0.8043,
+   "jaccard": 0.5522,
+   "common": 37,
+   "suspect": true,
+   "lines_a": [
+    [
+     2,
+     37
+    ]
+   ],
+   "lines_b": [
+    [
+     4,
+     16
+    ],
+    [
+     19,
+     36
+    ],
+    [
+     38,
+     43
+    ]
+   ]
+  },
+  {
+   "a": "sv02",
+   "b": "sv03",
+   "score": 0.8043,
+   "jaccard": 0.5522,
+   "common": 37,
+   "suspect": true,
+   "lines_a": [
+    [
+     1,
+     39
+    ]
+   ],
+   "lines_b": [
+    [
+     4,
+     16
+    ],
+    [
+     19,
+     36
+    ],
+    [
+     38,
+     43
+    ]
+   ]
+  },
+  {
+   "a": "sv04",
+   "b": "sv08",
+   "score": 0.3056,
+   "jaccard": 0.1746,
+   "common": 11,
+   "suspect": true,
+   "lines_a": [
+    [
+     1,
+     8
+    ]
+   ],
+   "lines_b": [
+    [
+     1,
+     8
+    ]
+   ]
+  },
+  {
+   "a": "sv01",
+   "b": "sv08",
+   "score": 0.1111,
+   "jaccard": 0.0513,
+   "common": 4,
+   "suspect": false,
+   "lines_a": [
+    [
+     13,
+     22
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     14
+    ]
+   ]
+  },
+  {
+   "a": "sv02",
+   "b": "sv08",
+   "score": 0.1111,
+   "jaccard": 0.0513,
+   "common": 4,
+   "suspect": false,
+   "lines_a": [
+    [
+     15,
+     24
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     14
+    ]
+   ]
+  },
+  {
+   "a": "sv01",
+   "b": "sv07",
+   "score": 0.0833,
+   "jaccard": 0.0294,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     32,
+     33
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "a": "sv02",
+   "b": "sv07",
+   "score": 0.0833,
+   "jaccard": 0.0294,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     34,
+     35
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "a": "sv03",
+   "b": "sv08",
+   "score": 0.0833,
+   "jaccard": 0.033,
+   "common": 3,
+   "suspect": false,
+   "lines_a": [
+    [
+     4,
+     6
+    ],
+    [
+     29,
+     32
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     8
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  {
+   "a": "sv05",
+   "b": "sv08",
+   "score": 0.0556,
+   "jaccard": 0.025,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     7,
+     9
+    ]
+   ],
+   "lines_b": [
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "a": "sv06",
+   "b": "sv08",
+   "score": 0.0556,
+   "jaccard": 0.025,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     6,
+     8
+    ]
+   ],
+   "lines_b": [
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "a": "sv01",
+   "b": "sv04",
+   "score": 0.0526,
+   "jaccard": 0.0244,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     13,
+     16
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "a": "sv02",
+   "b": "sv04",
+   "score": 0.0526,
+   "jaccard": 0.0244,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     15,
+     18
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "a": "sv03",
+   "b": "sv04",
+   "score": 0.0526,
+   "jaccard": 0.0213,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     29,
+     32
+    ]
+   ],
+   "lines_b": [
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "a": "sv04",
+   "b": "sv05",
+   "score": 0.0526,
+   "jaccard": 0.0244,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     4,
+     6
+    ]
+   ],
+   "lines_b": [
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  {
+   "a": "sv04",
+   "b": "sv06",
+   "score": 0.0526,
+   "jaccard": 0.0244,
+   "common": 2,
+   "suspect": false,
+   "lines_a": [
+    [
+     4,
+     6
+    ]
+   ],
+   "lines_b": [
+    [
+     6,
+     8
+    ]
+   ]
+  },
+  {
+   "a": "sv05",
+   "b": "sv07",
+   "score": 0.0417,
+   "jaccard": 0.0145,
+   "common": 1,
+   "suspect": false,
+   "lines_a": [
+    [
+     13,
+     13
+    ]
+   ],
+   "lines_b": [
+    [
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "a": "sv06",
+   "b": "sv07",
+   "score": 0.0417,
+   "jaccard": 0.0145,
+   "common": 1,
+   "suspect": false,
+   "lines_a": [
+    [
+     12,
+     12
+    ]
+   ],
+   "lines_b": [
+    [
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "a": "sv01",
+   "b": "sv05",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv01",
+   "b": "sv06",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv02",
+   "b": "sv05",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv02",
+   "b": "sv06",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv03",
+   "b": "sv05",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv03",
+   "b": "sv06",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv03",
+   "b": "sv07",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv04",
+   "b": "sv07",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  },
+  {
+   "a": "sv07",
+   "b": "sv08",
+   "score": 0.0,
+   "jaccard": 0.0,
+   "common": 0,
+   "suspect": false,
+   "lines_a": [],
+   "lines_b": []
+  }
+ ]
+}
