@@ -22,5 +22,18 @@ Phase 1 trên AWS Learner Lab (us-east-1): S3, Lambda (container image trên ECR
 
 `docs/BAO_CAO_TUAN1_v3.md` là bản nháp ngày 11/12, giữ lại để đối chiếu.
 
+## Tuần 2 (12/12 – 18/12/2026)
+
+| Nội dung | File |
+|---|---|
+| Báo cáo tuần 2 | [docs/BAO_CAO_TUAN2.md](docs/BAO_CAO_TUAN2.md) |
+| Khai báo sử dụng AI | [docs/KHAI_BAO_AI_TUAN2.md](docs/KHAI_BAO_AI_TUAN2.md) |
+| Bộ so sánh winnowing | [src/plagiarism/](src/plagiarism/) |
+| 5 Lambda (compare = container image ECR) | [lambdas/](lambdas/) |
+| Script dựng AWS / chạy thử | [infra_tuan2.sh](infra_tuan2.sh) · [chay_thu_aws.sh](chay_thu_aws.sh) |
+| 8 bài mẫu | [samples/bt01/](samples/bt01/) |
+| Chạy thử trên máy (17/12) | [evidence/tuan2_local/](evidence/tuan2_local/) |
+| Chạy trên AWS (18/12) + 10 ảnh | [evidence/tuan2_aws/](evidence/tuan2_aws/) |
+
 ## Các tuần sau
 Mã Lambda, bộ so sánh winnowing, mẫu IaC (CLI).

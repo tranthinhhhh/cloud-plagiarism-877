@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'><title>sv05#sv06</title><style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#222}
+table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px;text-align:left}
+th{background:#eee}.hi{background:#ffe08a}.sus{color:#b00020;font-weight:bold}
+.cols{display:flex;gap:16px}.col{flex:1;min-width:0}
+pre{font-size:12px;line-height:1.35;border:1px solid #ccc;padding:6px;overflow-x:auto}
+.ln{color:#999;user-select:none;display:inline-block;width:3em}
+</style></head><body><h2>Bài bt01: sv05 và sv06</h2><p>Độ giống: <b>100%</b> (Jaccard 100%, 46 dấu vân tay chung). Dòng tô vàng là đoạn trùng sau khi bỏ chú thích và đổi tên biến.</p><div class='cols'><div class='col'><h3>sv05</h3><pre><span><span class="ln">1</span># Sang Eratosthenes</span>
+<span class="hi"><span class="ln">2</span>def sang(n):</span>
+<span class="hi"><span class="ln">3</span>    danh_dau = [True] * (n + 1)</span>
+<span class="hi"><span class="ln">4</span>    danh_dau[0] = False</span>
+<span class="hi"><span class="ln">5</span>    if n &gt;= 1:</span>
+<span class="hi"><span class="ln">6</span>        danh_dau[1] = False</span>
+<span class="hi"><span class="ln">7</span>    p = 2</span>
+<span class="hi"><span class="ln">8</span>    while p * p &lt;= n:</span>
+<span class="hi"><span class="ln">9</span>        if danh_dau[p]:</span>
+<span class="hi"><span class="ln">10</span>            for boi in range(p * p, n + 1, p):</span>
+<span class="hi"><span class="ln">11</span>                danh_dau[boi] = False</span>
+<span class="hi"><span class="ln">12</span>        p += 1</span>
+<span class="hi"><span class="ln">13</span>    return [i for i in range(n + 1) if danh_dau[i]]</span>
+<span class="hi"><span class="ln">14</span></span>
+<span class="hi"><span class="ln">15</span></span>
+<span class="hi"><span class="ln">16</span>if __name__ == &quot;__main__&quot;:</span>
+<span class="hi"><span class="ln">17</span>    n = int(input(&quot;n = &quot;))</span>
+<span class="hi"><span class="ln">18</span>    primes = sang(n)</span>
+<span class="hi"><span class="ln">19</span>    print(&quot;count =&quot;, len(primes))</span>
+<span class="hi"><span class="ln">20</span>    print(&quot;sum =&quot;, sum(primes))</span>
+<span class="hi"><span class="ln">21</span>    print(&quot;max =&quot;, primes[-1] if primes else None)</span></pre></div><div class='col'><h3>sv06</h3><pre><span class="hi"><span class="ln">1</span>def sieve(limit):</span>
+<span class="hi"><span class="ln">2</span>    ok = [True] * (limit + 1)</span>
+<span class="hi"><span class="ln">3</span>    ok[0] = False</span>
+<span class="hi"><span class="ln">4</span>    if limit &gt;= 1:</span>
+<span class="hi"><span class="ln">5</span>        ok[1] = False</span>
+<span class="hi"><span class="ln">6</span>    q = 2</span>
+<span class="hi"><span class="ln">7</span>    while q * q &lt;= limit:</span>
+<span class="hi"><span class="ln">8</span>        if ok[q]:</span>
+<span class="hi"><span class="ln">9</span>            for j in range(q * q, limit + 1, q):</span>
+<span class="hi"><span class="ln">10</span>                ok[j] = False</span>
+<span class="hi"><span class="ln">11</span>        q += 1</span>
+<span class="hi"><span class="ln">12</span>    return [x for x in range(limit + 1) if ok[x]]</span>
+<span class="hi"><span class="ln">13</span></span>
+<span class="hi"><span class="ln">14</span></span>
+<span class="hi"><span class="ln">15</span>if __name__ == &quot;__main__&quot;:</span>
+<span class="hi"><span class="ln">16</span>    limit = int(input(&quot;Nhap so: &quot;))</span>
+<span class="hi"><span class="ln">17</span>    result = sieve(limit)</span>
+<span class="hi"><span class="ln">18</span>    print(&quot;So luong so nguyen to:&quot;, len(result))</span>
+<span class="hi"><span class="ln">19</span>    print(&quot;Tong cac so:&quot;, sum(result))</span>
+<span class="hi"><span class="ln">20</span>    print(&quot;Lon nhat:&quot;, result[-1] if result else None)</span></pre></div></div><p><a href='index.html'>← Danh sách cặp</a></p></body></html>

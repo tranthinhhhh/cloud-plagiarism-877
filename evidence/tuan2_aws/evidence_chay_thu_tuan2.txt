@@ -1,0 +1,70 @@
+== Chạy thử đề tài 877 trên AWS · 18/12/2026 11:17:04 giờ VN · account 757725461322 · us-east-1
+API: https://377jjxu5u1.execute-api.us-east-1.amazonaws.com
+  sv01/main.py: xin URL → submissions/bt01/sv01/main.py · PUT S3 → HTTP 200
+  sv02/main.py: xin URL → submissions/bt01/sv02/main.py · PUT S3 → HTTP 200
+  sv03/main.py: xin URL → submissions/bt01/sv03/main.py · PUT S3 → HTTP 200
+  sv04/main.py: xin URL → submissions/bt01/sv04/main.py · PUT S3 → HTTP 200
+  sv05/main.py: xin URL → submissions/bt01/sv05/main.py · PUT S3 → HTTP 200
+  sv06/main.py: xin URL → submissions/bt01/sv06/main.py · PUT S3 → HTTP 200
+  sv07/main.py: xin URL → submissions/bt01/sv07/main.py · PUT S3 → HTTP 200
+  sv08/main.py: xin URL → submissions/bt01/sv08/main.py · PUT S3 → HTTP 200
+
+-- Chờ Lambda fingerprint xử lý (S3 event)...
+  sau 3 s: 0 bài đã có dấu vân tay
+  sau 6 s: 8 bài đã có dấu vân tay
+---------------------------------------------------------
+|                         Query                         |
++------+---------+------+-----+-------------------------+
+|  sv01|  python |  158 |  47 |  2026-12-18T04:17:07Z   |
+|  sv02|  python |  158 |  47 |  2026-12-18T04:17:07Z   |
+|  sv03|  python |  196 |  61 |  2026-12-18T04:17:07Z   |
+|  sv04|  python |  112 |  38 |  2026-12-18T04:17:07Z   |
+|  sv05|  python |  145 |  46 |  2026-12-18T04:17:08Z   |
+|  sv06|  python |  145 |  46 |  2026-12-18T04:17:08Z   |
+|  sv07|  python |  77  |  24 |  2026-12-18T04:17:08Z   |
+|  sv08|  python |  111 |  36 |  2026-12-18T04:17:07Z   |
++------+---------+------+-----+-------------------------+
+
+-- POST /compare
+{"started": true, "assignmentId": "bt01", "threshold": 0.25}
+
+-- GET /report
+  5 cặp nghi đạo:
+    sv01 – sv02: 100% (jaccard 100%)
+    sv05 – sv06: 100% (jaccard 100%)
+    sv01 – sv03: 80% (jaccard 55%)
+    sv02 – sv03: 80% (jaccard 55%)
+    sv04 – sv08: 31% (jaccard 17%)
+  Link báo cáo tổng (hết hạn sau 1 giờ): https://plagiarism-22110236-757725461322.s3.amazonaws.com/reports/bt01/index.html?AWSAcces...
+  Tổng thời gian từ lúc upload: 14 s
+
+-- Tải báo cáo HTML về evidence
+index.html
+sv01__sv02.html
+sv01__sv03.html
+sv02__sv03.html
+sv04__sv08.html
+sv05__sv06.html
+
+-- Kiểm tra lỗi đầu vào
+{"error": "body phải là JSON"}  → HTTP 400
+
+-- Log CloudWatch 15 phút gần nhất
+[plagiarism-fingerprint]
+2026-12-18T04:17:07 [{"assignmentId": "bt01", "studentId": "sv01", "tokens": 158, "fingerprints": 47}]
+2026-12-18T04:17:07 [{"assignmentId": "bt01", "studentId": "sv03", "tokens": 196, "fingerprints": 61}]
+2026-12-18T04:17:07 REPORT RequestId: dbe2a20a-d989-49ce-a4d3-e470a86f8217	Duration: 335.43 ms	Billed Duration: 890 ms	Memory Size: 256 MB	Max Memory Used: 96 MB	Init Duration: 554.03 ms
+2026-12-18T04:17:07 REPORT RequestId: 2f8880cc-6a6b-494f-9fd5-aa5b8f4b78d2	Duration: 305.98 ms	Billed Duration: 895 ms	Memory Size: 256 MB	Max Memory Used: 96 MB	Init Duration: 588.76 ms
+2026-12-18T04:17:07 [{"assignmentId": "bt01", "studentId": "sv08", "tokens": 111, "fingerprints": 36}]
+2026-12-18T04:17:07 REPORT RequestId: d9a0a65a-2944-45c5-bd88-c535cea8f153	Duration: 96.13 ms	Billed Duration: 97 ms	Memory Size: 256 MB	Max Memory Used: 96 MB
+2026-12-18T04:17:08 [{"assignmentId": "bt01", "studentId": "sv05", "tokens": 145, "fingerprints": 46}]
+2026-12-18T04:17:08 REPORT RequestId: c093fed2-c06f-4c68-9221-b6cf5d4af201	Duration: 295.48 ms	Billed Duration: 747 ms	Memory Size: 256 MB	Max Memory Used: 96 MB	Init Duration: 450.67 ms
+2026-12-18T04:17:08 [{"assignmentId": "bt01", "studentId": "sv06", "tokens": 145, "fingerprints": 46}]
+2026-12-18T04:17:08 REPORT RequestId: 18b8d5c6-6d4f-4e5b-a845-81c62409bbde	Duration: 293.59 ms	Billed Duration: 872 ms	Memory Size: 256 MB	Max Memory Used: 96 MB	Init Duration: 577.61 ms
+2026-12-18T04:17:08 [{"assignmentId": "bt01", "studentId": "sv07", "tokens": 77, "fingerprints": 24}]
+2026-12-18T04:17:08 REPORT RequestId: 5f27d693-7fba-451c-9ef8-ab8676769a5e	Duration: 326.99 ms	Billed Duration: 897 ms	Memory Size: 256 MB	Max Memory Used: 96 MB	Init Duration: 569.59 ms
+[plagiarism-compare]
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the FilterLogEvents operation: The specified log group does not exist.
+
+Nhật ký: evidence/tuan2_aws/nhat_ky_20261218_0417.txt
